@@ -776,6 +776,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "البحث في كل شيء",
   "settings.shortcuts.command.searchChat": "البحث في الدردشة",
   "settings.shortcuts.command.focusComposer": "التركيز على مربع الرسالة",
+  "settings.shortcuts.command.toggleDictation": "بدء الإملاء أو إيقافه",
   "settings.shortcuts.command.back": "رجوع",
   "settings.shortcuts.command.forward": "تقدم",
   "settings.shortcuts.command.toggleSidebar": "إظهار الشريط الجانبي أو إخفاؤه",

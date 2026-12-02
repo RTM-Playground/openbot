@@ -776,6 +776,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "Искать везде",
   "settings.shortcuts.command.searchChat": "Искать в чате",
   "settings.shortcuts.command.focusComposer": "Перейти к полю сообщения",
+  "settings.shortcuts.command.toggleDictation": "Начать или остановить диктовку",
   "settings.shortcuts.command.back": "Назад",
   "settings.shortcuts.command.forward": "Вперёд",
   "settings.shortcuts.command.toggleSidebar": "Показать или скрыть боковую панель",

@@ -74,6 +74,7 @@ import { createComposerResize } from "./composer-resize";
 import { useConversationController } from "./conversation-controller-context";
 import { composerDraftKey } from "./conversation-keys";
 import { useConversationViewScope } from "./conversation-scope";
+import { useDictationShortcut } from "./dictation-shortcut";
 import { conversationOwnerId, currentConversationTarget } from "./stores/composer-store";
 import { voiceStopNoticeText } from "./voice-status";
 
@@ -243,6 +244,18 @@ export function ConversationComposer() {
   const waitsVisible = () => waitItems().length > 0 && Boolean(props.onCancelWait);
   const queueRows = () => (queueOpen() ? presentedQueueDeliveries() : renderedQueueDeliveries());
   const voiceAvailable = () => !props.runtime || props.runtime.dictation === true;
+  const toggleDictation = (): boolean => {
+    if (!voiceAvailable()) return false;
+    if (sharedVoicePhase() === "recording") {
+      stopVoiceRecording();
+      return true;
+    }
+    if (sharedVoicePhase() !== "idle") return true;
+    if (!(props.agent || channel) || !agentReady() || voiceConversationOpen()) return false;
+    void startVoiceRecording();
+    return true;
+  };
+  useDictationShortcut({ covered: () => props.workspaceCovered === true, toggle: toggleDictation });
   const speaking = () => {
     const reading = speechReading();
     return reading &&

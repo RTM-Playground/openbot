@@ -29,6 +29,7 @@ import {
   type ShortcutRefusal,
   sameShortcut,
   shortcutCodeOfEvent,
+  shortcutOverriddenBy,
   shortcutRefusal,
   shortcutText,
 } from "./keyboard-shortcuts";
@@ -66,6 +67,11 @@ function ShortcutRow(props: ShortcutRowProps): JSX.Element {
   const title = () => t(SHORTCUT_TITLES[props.command]);
   const current = () => resolveShortcut(props.command, props.overrides, props.environment);
   const isDefault = () => sameShortcut(current(), defaultShortcut(props.command, props.environment));
+  const overriddenBy = () => shortcutOverriddenBy(props.command, props.overrides, props.environment);
+  const notice = (): ShortcutRefusal | null => {
+    const owner = overriddenBy();
+    return refusal() ?? (owner === null ? null : { kind: "taken", command: owner });
+  };
   const refusedState = () => (refusal() === null ? undefined : "true");
   const recordingState = () => (recording() ? "true" : "false");
 
@@ -149,7 +155,7 @@ function ShortcutRow(props: ShortcutRowProps): JSX.Element {
     <Item data-settings-row={SHORTCUT_TITLES[props.command]} class="settings-modal-row">
       <ItemContent>
         <ItemTitle>{title()}</ItemTitle>
-        <Show when={refusal()}>
+        <Show when={notice()}>
           {(value) => (
             <ItemDescription class="keyboard-shortcut-refusal" role="alert">
               {refusalText(value())}

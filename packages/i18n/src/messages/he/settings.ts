@@ -736,6 +736,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "חיפוש בכול",
   "settings.shortcuts.command.searchChat": "חיפוש בצ'אט",
   "settings.shortcuts.command.focusComposer": "מעבר לתיבת ההודעה",
+  "settings.shortcuts.command.toggleDictation": "התחלה או עצירה של הכתבה",
   "settings.shortcuts.command.back": "אחורה",
   "settings.shortcuts.command.forward": "קדימה",
   "settings.shortcuts.command.toggleSidebar": "הצגה או הסתרה של סרגל הצד",

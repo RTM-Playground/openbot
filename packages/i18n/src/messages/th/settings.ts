@@ -730,6 +730,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "ค้นหาทั้งหมด",
   "settings.shortcuts.command.searchChat": "ค้นหาในแชท",
   "settings.shortcuts.command.focusComposer": "โฟกัสช่องข้อความ",
+  "settings.shortcuts.command.toggleDictation": "เริ่มหรือหยุดการพิมพ์ด้วยเสียง",
   "settings.shortcuts.command.back": "ย้อนกลับ",
   "settings.shortcuts.command.forward": "ไปข้างหน้า",
   "settings.shortcuts.command.toggleSidebar": "แสดงหรือซ่อนแถบด้านข้าง",

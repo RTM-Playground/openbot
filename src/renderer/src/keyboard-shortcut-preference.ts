@@ -1,5 +1,6 @@
 import type { AppTextKey } from "@openbot/i18n";
 import {
+  activeShortcut,
   parseShortcutOverrides,
   resolveShortcut,
   type ShortcutChord,
@@ -78,7 +79,8 @@ function currentShortcut(command: ShortcutCommand): ShortcutChord {
 }
 
 export function matchesShortcut(event: ShortcutKeyEvent, command: ShortcutCommand): boolean {
-  return shortcutMatches(event, currentShortcut(command));
+  const key = activeShortcut(command, overrides(), shortcutEnvironment());
+  return key !== null && shortcutMatches(event, key);
 }
 
 export function shortcutLabel(command: ShortcutCommand, translate: (key: AppTextKey) => string): string {

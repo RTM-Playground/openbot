@@ -768,6 +768,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "Alles durchsuchen",
   "settings.shortcuts.command.searchChat": "Im Chat suchen",
   "settings.shortcuts.command.focusComposer": "Nachrichtenfeld fokussieren",
+  "settings.shortcuts.command.toggleDictation": "Diktieren starten oder beenden",
   "settings.shortcuts.command.back": "Zurück",
   "settings.shortcuts.command.forward": "Vorwärts",
   "settings.shortcuts.command.toggleSidebar": "Seitenleiste ein- oder ausblenden",

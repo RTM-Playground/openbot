@@ -779,6 +779,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "Szukaj wszędzie",
   "settings.shortcuts.command.searchChat": "Szukaj w czacie",
   "settings.shortcuts.command.focusComposer": "Przejdź do pola wiadomości",
+  "settings.shortcuts.command.toggleDictation": "Rozpocznij lub zatrzymaj dyktowanie",
   "settings.shortcuts.command.back": "Wstecz",
   "settings.shortcuts.command.forward": "Dalej",
   "settings.shortcuts.command.toggleSidebar": "Pokaż lub ukryj pasek boczny",

@@ -750,6 +750,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "Her yerde ara",
   "settings.shortcuts.command.searchChat": "Sohbette ara",
   "settings.shortcuts.command.focusComposer": "Mesaj kutusuna git",
+  "settings.shortcuts.command.toggleDictation": "Dikteyi başlat veya durdur",
   "settings.shortcuts.command.back": "Geri",
   "settings.shortcuts.command.forward": "İleri",
   "settings.shortcuts.command.toggleSidebar": "Kenar çubuğunu göster veya gizle",

@@ -702,6 +702,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "搜尋全部",
   "settings.shortcuts.command.searchChat": "在聊天中搜尋",
   "settings.shortcuts.command.focusComposer": "聚焦訊息框",
+  "settings.shortcuts.command.toggleDictation": "開始或停止聽寫",
   "settings.shortcuts.command.back": "後退",
   "settings.shortcuts.command.forward": "前進",
   "settings.shortcuts.command.toggleSidebar": "顯示或隱藏側邊欄",

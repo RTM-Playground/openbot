@@ -748,6 +748,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "Alles doorzoeken",
   "settings.shortcuts.command.searchChat": "Zoeken in chat",
   "settings.shortcuts.command.focusComposer": "Naar het berichtvak",
+  "settings.shortcuts.command.toggleDictation": "Dicteren starten of stoppen",
   "settings.shortcuts.command.back": "Terug",
   "settings.shortcuts.command.forward": "Vooruit",
   "settings.shortcuts.command.toggleSidebar": "Zijbalk tonen of verbergen",

@@ -16,6 +16,7 @@ export const SHORTCUT_COMMANDS = [
   "globalSearch",
   "searchChat",
   "focusComposer",
+  "toggleDictation",
   "back",
   "forward",
   "toggleSidebar",
@@ -64,6 +65,7 @@ const DEFAULTS: Record<ShortcutCommand, ShortcutDefaults> = {
   globalSearch: both("KeyK", { primary: true }),
   searchChat: both("KeyF", { primary: true }),
   focusComposer: both("Escape", { shift: true }),
+  toggleDictation: both("KeyD", { primary: true }),
   back: { mac: chord("BracketLeft", { meta: true }, true), other: chord("ArrowLeft", { alt: true }, false) },
   forward: { mac: chord("BracketRight", { meta: true }, true), other: chord("ArrowRight", { alt: true }, false) },
   toggleSidebar: both("KeyB", { primary: true }),
@@ -78,6 +80,7 @@ export const SHORTCUT_TITLES: Record<ShortcutCommand, AppTextKey> = {
   globalSearch: "settings.shortcuts.command.globalSearch",
   searchChat: "settings.shortcuts.command.searchChat",
   focusComposer: "settings.shortcuts.command.focusComposer",
+  toggleDictation: "settings.shortcuts.command.toggleDictation",
   back: "settings.shortcuts.command.back",
   forward: "settings.shortcuts.command.forward",
   toggleSidebar: "settings.shortcuts.command.toggleSidebar",
@@ -117,6 +120,29 @@ export function resolveShortcut(
   environment: ShortcutEnvironment,
 ): ShortcutChord {
   return overrides[command] ?? defaultShortcut(command, environment);
+}
+
+export function shortcutOverriddenBy(
+  command: ShortcutCommand,
+  overrides: ShortcutOverrides,
+  environment: ShortcutEnvironment,
+): ShortcutCommand | null {
+  if (overrides[command]) return null;
+  const fallback = defaultShortcut(command, environment);
+  const owner = SHORTCUT_COMMANDS.find((other) => {
+    const key = other === command ? undefined : overrides[other];
+    return key !== undefined && sameTalkKey(key, fallback);
+  });
+  return owner ?? null;
+}
+
+export function activeShortcut(
+  command: ShortcutCommand,
+  overrides: ShortcutOverrides,
+  environment: ShortcutEnvironment,
+): ShortcutChord | null {
+  if (shortcutOverriddenBy(command, overrides, environment)) return null;
+  return resolveShortcut(command, overrides, environment);
 }
 
 const NAVIGATION_CODES = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Tab", "Escape"]);

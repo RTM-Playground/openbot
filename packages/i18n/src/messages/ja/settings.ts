@@ -746,6 +746,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "すべてを検索",
   "settings.shortcuts.command.searchChat": "チャット内を検索",
   "settings.shortcuts.command.focusComposer": "メッセージ欄にフォーカス",
+  "settings.shortcuts.command.toggleDictation": "音声入力を開始または停止",
   "settings.shortcuts.command.back": "戻る",
   "settings.shortcuts.command.forward": "進む",
   "settings.shortcuts.command.toggleSidebar": "サイドバーの表示/非表示",

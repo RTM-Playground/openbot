@@ -701,6 +701,7 @@ export const messages = {
   "settings.shortcuts.command.globalSearch": "搜索全部",
   "settings.shortcuts.command.searchChat": "在聊天中搜索",
   "settings.shortcuts.command.focusComposer": "聚焦消息框",
+  "settings.shortcuts.command.toggleDictation": "开始或停止听写",
   "settings.shortcuts.command.back": "后退",
   "settings.shortcuts.command.forward": "前进",
   "settings.shortcuts.command.toggleSidebar": "显示或隐藏侧边栏",

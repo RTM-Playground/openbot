@@ -474,6 +474,7 @@
     "test:storage-live": "bun scripts/provider-storage-smoke.ts",
     "test:grok-live": "bun scripts/provider-storage-smoke.ts --grok-only",
     "test:team-live": "electron scripts/team-webrtc-live-smoke-app",
+    "test:numbered-shortcuts": "bun scripts/numbered-shortcuts-e2e.ts --allow-mutations",
     "test:speech-voice-select": "bun scripts/speech-voice-select-e2e.ts --allow-mutations",
     "test:voice-speech": "bun scripts/voice-speech-smoke.ts",
     "test:voice-transcription": "bun scripts/voice-transcription-smoke.ts",

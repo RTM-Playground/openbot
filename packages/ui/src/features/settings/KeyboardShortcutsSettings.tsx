@@ -19,8 +19,10 @@ import {
   type FixedShortcut,
   fixedShortcutChords,
   fixedShortcuts,
+  isNumberedShortcut,
+  NUMBERED_SHORTCUT_LAST_CODE,
+  numberedShortcutChord,
   resolveShortcut,
-  SHORTCUT_COMMANDS,
   SHORTCUT_TITLES,
   type ShortcutChord,
   type ShortcutCommand,
@@ -29,6 +31,7 @@ import {
   type ShortcutRefusal,
   sameShortcut,
   shortcutCodeOfEvent,
+  shortcutCommands,
   shortcutRefusal,
   shortcutText,
 } from "./keyboard-shortcuts";
@@ -91,7 +94,7 @@ function ShortcutRow(props: ShortcutRowProps): JSX.Element {
       setPressed(heldModifiers(event));
       return;
     }
-    const chord: ShortcutChord = { ...talkKeyOfEvent(event), code: shortcutCodeOfEvent(event) };
+    const chord = recordedChord(event);
     const refused = shortcutRefusal(props.command, chord, props.overrides, props.environment);
     if (refused) {
       setPressed(chord);
@@ -108,6 +111,19 @@ function ShortcutRow(props: ShortcutRowProps): JSX.Element {
   };
   const pressOutside = (event: PointerEvent) => {
     if (!(event.target instanceof Node && recorder.contains(event.target))) stop();
+  };
+
+  const spokenKeys = () => {
+    const first = shortcutText(current(), props.environment.platform, t);
+    if (!isNumberedShortcut(props.command)) return first;
+    const last = shortcutText({ ...current(), code: NUMBERED_SHORTCUT_LAST_CODE }, props.environment.platform, t);
+    return `${first}–${last}`;
+  };
+
+  const recordedChord = (event: KeyboardEvent): ShortcutChord => {
+    const pressed: ShortcutChord = { ...talkKeyOfEvent(event), code: shortcutCodeOfEvent(event) };
+    if (!isNumberedShortcut(props.command)) return pressed;
+    return numberedShortcutChord({ ...pressed, code: event.code }) ?? { ...pressed, code: event.code };
   };
 
   const reset = () => {
@@ -160,7 +176,7 @@ function ShortcutRow(props: ShortcutRowProps): JSX.Element {
       <ItemActions>
         <div class="keyboard-shortcut-recorder" ref={recorder}>
           <span id={keysId} class="sr-only">
-            {shortcutText(current(), props.environment.platform, t)}
+            {spokenKeys()}
           </span>
           <Show when={!isDefault() && !recording()}>
             <Button variant="ghost" size="sm" type="button" onClick={reset}>
@@ -181,12 +197,7 @@ function ShortcutRow(props: ShortcutRowProps): JSX.Element {
           >
             <Show
               when={recording()}
-              fallback={
-                <TalkKeyCaps
-                  binding={{ key: current(), platform: props.environment.platform }}
-                  class="keyboard-shortcut-caps"
-                />
-              }
+              fallback={<ShortcutCaps command={props.command} chord={current()} environment={props.environment} />}
             >
               <Show
                 when={pressed()}
@@ -207,9 +218,33 @@ function ShortcutRow(props: ShortcutRowProps): JSX.Element {
   );
 }
 
+function ShortcutCaps(props: {
+  command: ShortcutCommand;
+  chord: ShortcutChord;
+  environment: ShortcutEnvironment;
+}): JSX.Element {
+  const binding = (key: ShortcutChord) => ({ key, platform: props.environment.platform });
+  return (
+    <Show
+      when={isNumberedShortcut(props.command)}
+      fallback={<TalkKeyCaps binding={binding(props.chord)} class="keyboard-shortcut-caps" />}
+    >
+      <span class="keyboard-shortcut-fixed">
+        <TalkKeyCaps binding={binding(props.chord)} class="keyboard-shortcut-caps" />
+        <span class="keyboard-shortcut-separator" aria-hidden="true">
+          {"–"}
+        </span>
+        <TalkKeyCaps
+          binding={binding({ ...props.chord, code: NUMBERED_SHORTCUT_LAST_CODE })}
+          class="keyboard-shortcut-caps"
+        />
+      </span>
+    </Show>
+  );
+}
+
 function FixedShortcutCaps(props: { fixed: FixedShortcut; environment: ShortcutEnvironment }): JSX.Element {
   const chords = () => fixedShortcutChords(props.fixed, props.environment);
-  const separator = () => (props.fixed === "switchServer" ? "–" : " ");
   return (
     <span class="keyboard-shortcut-fixed">
       <For each={chords()}>
@@ -217,7 +252,7 @@ function FixedShortcutCaps(props: { fixed: FixedShortcut; environment: ShortcutE
           <>
             <Show when={index() > 0}>
               <span class="keyboard-shortcut-separator" aria-hidden="true">
-                {separator()}
+                {" "}
               </span>
             </Show>
             <TalkKeyCaps binding={{ key, platform: props.environment.platform }} class="keyboard-shortcut-caps" />
@@ -230,7 +265,8 @@ function FixedShortcutCaps(props: { fixed: FixedShortcut; environment: ShortcutE
 
 export function KeyboardShortcutsSettings(props: KeyboardShortcutsSettingsProps): JSX.Element {
   const { t } = useText();
-  const changed = () => SHORTCUT_COMMANDS.some((command) => props.overrides[command] !== undefined);
+  const commands = () => shortcutCommands(props.environment);
+  const changed = () => commands().some((command) => props.overrides[command] !== undefined);
 
   return (
     <>
@@ -245,7 +281,7 @@ export function KeyboardShortcutsSettings(props: KeyboardShortcutsSettingsProps)
         }
       >
         <ItemGroup class="settings-modal-card">
-          <For each={SHORTCUT_COMMANDS}>
+          <For each={commands()}>
             {(command) => (
               <ShortcutRow
                 command={command}

@@ -1,5 +1,8 @@
 import type { AppTextKey } from "@openbot/i18n";
 import {
+  isNumberedShortcut,
+  type NumberedShortcutCommand,
+  numberedShortcutMatch,
   parseShortcutOverrides,
   resolveShortcut,
   type ShortcutChord,
@@ -78,7 +81,25 @@ function currentShortcut(command: ShortcutCommand): ShortcutChord {
 }
 
 export function matchesShortcut(event: ShortcutKeyEvent, command: ShortcutCommand): boolean {
+  if (isNumberedShortcut(command)) return numberedShortcutMatch(event, currentShortcut(command)) !== null;
   return shortcutMatches(event, currentShortcut(command));
+}
+
+export function numberedShortcutNumberOfEvent(event: KeyboardEvent, command: NumberedShortcutCommand): number | null {
+  const key = { ...shortcutKeyEvent(event), altGraph: event.getModifierState("AltGraph") };
+  return numberedShortcutMatch(key, currentShortcut(command));
+}
+
+function shortcutKeyEvent(event: KeyboardEvent): ShortcutKeyEvent {
+  return {
+    code: event.code,
+    key: event.key,
+    ctrlKey: event.ctrlKey,
+    altKey: event.altKey,
+    shiftKey: event.shiftKey,
+    metaKey: event.metaKey,
+    isComposing: event.isComposing,
+  };
 }
 
 export function shortcutLabel(command: ShortcutCommand, translate: (key: AppTextKey) => string): string {

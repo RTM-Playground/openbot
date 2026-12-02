@@ -1,6 +1,7 @@
 import { ServerRail } from "@openbot/ui/features/servers/ServerRail";
 import { onSettled, Show } from "solid-js";
 import { playActionSound } from "../../action-sounds";
+import { numberedShortcutNumberOfEvent } from "../../keyboard-shortcut-preference";
 import { useLayout } from "../../layout";
 import { usePlatform } from "../../platform";
 import { useServerActions } from "./server-actions";
@@ -22,21 +23,10 @@ export function WorkspaceServerRail() {
 
   onSettled(() => {
     const handleServerShortcut = (event: KeyboardEvent) => {
-      const isMac = platform.appInfo()?.platform === "darwin";
-      if (
-        platform.landingPreview ||
-        !platform.appInfo() ||
-        event.defaultPrevented ||
-        event.isComposing ||
-        event.repeat ||
-        event.altKey ||
-        event.shiftKey ||
-        (isMac ? !event.metaKey || event.ctrlKey : !event.ctrlKey || event.metaKey) ||
-        !/^[1-9]$/.test(event.key)
-      ) {
-        return;
-      }
-      const server = orderedServers()[Number(event.key) - 1];
+      if (platform.landingPreview || !platform.appInfo() || event.defaultPrevented || event.repeat) return;
+      const number = numberedShortcutNumberOfEvent(event, "switchServer");
+      if (number === null) return;
+      const server = orderedServers()[number - 1];
       if (!server) return;
       event.preventDefault();
       event.stopImmediatePropagation();
